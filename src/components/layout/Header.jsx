@@ -1,371 +1,205 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import {
-  navLeftLinks,
-  navCta,
-  mobileToolbarPrimary,
-  mobileToolbarSecondary,
-} from '../../data/nav';
-import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
-import SearchOverlay from './SearchOverlay';
-import NavToggle from './NavToggle';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { CaretDown, ArrowRight } from '@phosphor-icons/react';
+import { promo } from '../../data/home';
+import { productPages } from '../../data/productPages';
+import { productGroups } from '../../data/products';
+import ProductIcon from './ProductIcon';
+
 
 /**
- * The product nav. A `navLeftLinks` entry carrying a `dropdown` array
- * (Products) stays a real link to its own page and additionally opens a panel
- * listing that page's sections - on hover for a mouse, and on the chevron
- * button for keyboard and touch. Entries without one are plain links.
+ * Floating navigation bar (skill B7): compact, centred, translucent over a
+ * blur. Products open a mega menu; on small screens everything moves into a
+ * full height panel whose links rise in one after another.
  */
 export default function Header() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState(null);
+  const [open, setOpen] = useState(false); // mega menu
+  const [mobile, setMobile] = useState(false);
   const navRef = useRef(null);
-  const closeTimerRef = useRef(null);
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const onProducts = pathname.startsWith('/products');
+  const [showPromo, setShowPromo] = useState(() => {
+    try {
+      return window.sessionStorage.getItem('obelus-promo-dismissed') !== '1';
+    } catch {
+      return true;
+    }
+  });
+  const dismissPromo = () => {
+    setShowPromo(false);
+    try {
+      window.sessionStorage.setItem('obelus-promo-dismissed', '1');
+    } catch {
+      /* storage blocked: hidden for this page view only */
+    }
+  };
 
-  useLockBodyScroll(mobileOpen || searchOpen);
-
-  // Header persists across route changes (it lives in Layout, above the
-  // <Outlet>), so a Link clicked inside an open dropdown or the mobile menu
-  // would otherwise navigate while leaving the panel visually stuck open
-  // over the new page.
   useEffect(() => {
-    setOpenMenu(null);
-    setMobileOpen(false);
-  }, [location.pathname]);
+    setOpen(false);
+    setMobile(false);
+  }, [pathname]);
 
-  // Close an open mega-dropdown on Escape or on a click outside the nav.
   useEffect(() => {
-    if (!openMenu) return undefined;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setOpenMenu(null);
-    };
-    const onPointerDown = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) setOpenMenu(null);
-    };
-    document.addEventListener('keydown', onKeyDown);
-    document.addEventListener('pointerdown', onPointerDown);
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    const onClick = (e) => navRef.current && !navRef.current.contains(e.target) && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
     return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClick);
     };
-  }, [openMenu]);
+  }, [open]);
 
-  const toggleMenu = (id) => setOpenMenu((current) => (current === id ? null : id));
+  useEffect(() => {
+    document.body.style.overflow = mobile ? 'hidden' : '';
+    const onKey = (e) => e.key === 'Escape' && setMobile(false);
+    if (mobile) document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [mobile]);
 
-  // Hover open/close for mouse pointers, matching how a desktop mega-nav is
-  // normally driven. Closing is delayed slightly so moving the pointer from
-  // the trigger down into the panel doesn't clip it shut on the way past;
-  // moving back over either one within that window cancels the close.
-  const openOnHover = (id) => {
-    clearTimeout(closeTimerRef.current);
-    setOpenMenu(id);
-  };
-  const closeOnHoverLeave = () => {
-    clearTimeout(closeTimerRef.current);
-    closeTimerRef.current = setTimeout(() => setOpenMenu(null), 150);
-  };
-
-  useEffect(() => () => clearTimeout(closeTimerRef.current), []);
-
-  const openSearch = () => {
-    setMobileOpen(false);
-    setOpenMenu(null);
-    setSearchOpen(true);
+  // Items in the mobile panel, in reading order, for the staggered entrance.
+  let order = 0;
+  const rise = () => {
+    const i = order++;
+    return { className: 'rise', style: { transitionDelay: mobile ? `${Math.min(i * 60, 400)}ms` : '0ms' } };
   };
 
   return (
-    <div>
-      <div
-        className="site-header dark absolute"
-        data-type="obelus"
-        id="OBELUS_NAV"
-      >
-        <div
-          className={`site-nav ${openMenu ? 'has-open-dropdown' : ''}`.trim()}
-          ref={navRef}
-        >
-          <button
-            type="button"
-            className="btn menu-toggle"
-            aria-label="Open menu"
-            aria-expanded={mobileOpen}
-            aria-controls="site_nav_panel"
-            onClick={() => setMobileOpen(true)}
-          />
-          <Link
-            className="bar-logo"
-            to="/"
-            aria-label="Obelus"
-            data-analytics="obelusNav:mobile:home"
-          >
-            <img
-              src="/assets/img/obelus/obelus.png"
-              alt="Obelus - Realtime Security"
-              className="brand-logo-collapsed"
-            />
+    <>
+      <header className="nav">
+        {showPromo && (
+          <div className="promo">
+            <div className="promo-in">
+              <img src="/assets/img/photos/aiguard-laptop.webp" alt="" width="48" height="48" />
+              <div className="promo-copy">
+                <strong>{promo.title}</strong>
+                <span>{promo.text}</span>
+              </div>
+              <button type="button" className="promo-dismiss" onClick={dismissPromo}>
+                No, thanks
+              </button>
+              <Link to={promo.href} className="btn btn-primary btn-sm">
+                {promo.cta}
+              </Link>
+            </div>
+          </div>
+        )}
+        <div className="nav-bar">
+          <Link to="/" className="nav-logo" aria-label="OBELUS home">
+            <img src="/assets/img/obelus/obelus-on-light.png" alt="OBELUS Realtime Security" width="98" height="32" />
+          </Link>
+
+          <ul className="nav-links" ref={navRef}>
+            <li onMouseLeave={() => setOpen(false)}>
+              <button
+                type="button"
+                className={`nav-link${onProducts ? ' is-current' : ''}`}
+                aria-expanded={open}
+                aria-controls="mega-products"
+                onClick={() => setOpen((v) => !v)}
+                onMouseEnter={() => setOpen(true)}
+              >
+                Products <CaretDown size={14} aria-hidden="true" />
+              </button>
+              <div className="mega" id="mega-products" hidden={!open}>
+                {productGroups.map((g) => (
+                  <div className="mega-group" key={g.title}>
+                    <h3>{g.title}</h3>
+                    <ul>
+                      {g.slugs.map((slug) => {
+                        const p = productPages[slug];
+                        return (
+                          <li key={slug}>
+                            <NavLink to={`/products/${slug}`}>
+                              <span className="mega-icon">
+                                <ProductIcon id={p.icon} size={18} />
+                              </span>
+                              <span>
+                                <strong>{p.name}</strong>
+                                <small>{p.card}</small>
+                              </span>
+                            </NavLink>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+                <div className="mega-foot">
+                  <span>Each product works on its own, or with the others on one sign in.</span>
+                  <Link to="/products" className="text-link btn-sm">
+                    All products <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </li>
+            <li>
+              <NavLink to="/about" className="nav-link">
+                About
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/contact" className="nav-link">
+                Contact
+              </NavLink>
+            </li>
+          </ul>
+
+          <Link to="/request-demo" className="btn btn-primary btn-sm">
+            Book a demo
           </Link>
           <button
             type="button"
-            className="btn search-toggle"
-            aria-label="search"
-            data-analytics="obelusNav:mobile:search"
-            onClick={openSearch}
-          />
-
-          <nav
-            id="site_nav_panel"
-            className={`site-nav-panel ${mobileOpen ? 'open' : ''}`.trim()}
-            aria-label="product main"
+            className="nav-burger"
+            aria-label={mobile ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobile}
+            aria-controls="mobile-nav"
+            onClick={() => setMobile((v) => !v)}
           >
-            <div className="panel-header">
-              <button
-                type="button"
-                className="btn menu-close"
-                data-analytics="obelusNav:mobile:close nav"
-                aria-label="Close menu"
-                onClick={() => setMobileOpen(false)}
-              >
-                <img
-                  width="24"
-                  height="24"
-                  src="/assets/img/ui/close-black.svg"
-                  alt=""
-                />
-              </button>
-              <Link
-                to="/"
-                className="panel-logo"
-                data-analytics="obelusNav:mobile:logo"
-                aria-label="Obelus"
-              >
-                <img
-                  width="175"
-                  height="46"
-                  src="/assets/img/obelus/obelus.png"
-                  alt="Obelus - Realtime Security"
-                  className="brand-logo-mobile"
-                />
-              </Link>
-              <button
-                type="button"
-                className="btn search-toggle"
-                data-analytics="obelusNav:mobile:search"
-                aria-label="search"
-                onClick={openSearch}
-              >
-                <img
-                  width="28"
-                  height="28"
-                  src="/assets/img/ui/search-black.svg"
-                  alt=""
-                />
-              </button>
-            </div>
-
-            <div className="container-fluid">
-              <ul className="nav-primary" role="menubar" aria-label="left">
-                <li className="link logo" role="none">
-                  {/*
-                    The logo is a real <img>; styles/brand.css sizes it for
-                    every breakpoint and clears the slot's background, so that
-                    file is the one place to update if the logo changes.
-                  */}
-                  <Link
-                    to="/"
-                    role="menuitem"
-                    className="brand-logo-link"
-                    data-analytics="obelusNav:logo"
-                    aria-label="Obelus"
-                  >
-                    <img
-                      src="/assets/img/obelus/obelus.png"
-                      alt="Obelus - Realtime Security"
-                      className="brand-logo-desktop"
-                    />
-                  </Link>
-                </li>
-                {navLeftLinks.map((item) =>
-                  item.href ? (
-                    <li
-                      className={[
-                        'link',
-                        item.dropdown ? 'has-dropdown' : '',
-                        item.dropdown && openMenu === item.id ? 'open' : '',
-                      ]
-                        .filter(Boolean)
-                        .join(' ')}
-                      role="none"
-                      key={item.label}
-                      onMouseEnter={item.dropdown ? () => openOnHover(item.id) : undefined}
-                      onMouseLeave={item.dropdown ? closeOnHoverLeave : undefined}
-                    >
-                      {item.internal ? (
-                        <Link
-                          to={item.href}
-                          role="menuitem"
-                          data-analytics={item.track}
-                        >
-                          {item.label}
-                        </Link>
-                      ) : (
-                        <a
-                          href={item.href}
-                          role="menuitem"
-                          target={item.target}
-                          data-analytics={item.track}
-                          rel="noopener"
-                        >
-                          {item.label}
-                        </a>
-                      )}
-                      {item.dropdown && (
-                        <>
-                          {/* The label itself navigates to the page, so the
-                              panel needs its own control - otherwise there is
-                              no way to open it without a mouse. */}
-                          <button
-                            type="button"
-                            className="nav-dropdown-toggle"
-                            aria-label={`${openMenu === item.id ? 'Hide' : 'Show'} ${item.label} menu`}
-                            aria-expanded={openMenu === item.id}
-                            aria-controls={`${item.id}_panel`}
-                            data-analytics={`obelusNav:${item.label}:menu`}
-                            onClick={() => toggleMenu(item.id)}
-                          >
-                            <svg viewBox="0 0 16 16" aria-hidden="true">
-                              <path d="M3.5 6L8 10.5 12.5 6" />
-                            </svg>
-                          </button>
-                          <div
-                            className="nav-dropdown"
-                            id={`${item.id}_panel`}
-                            hidden={openMenu !== item.id}
-                          >
-                            <ul className="nav-dropdown-list">
-                              {item.dropdown.map((entry) => (
-                                <li key={entry.label}>
-                                  <Link
-                                    to={entry.href}
-                                    data-analytics={`obelusNav:${item.label}:${entry.label}`}
-                                  >
-                                    <span className="nav-dropdown-label">{entry.label}</span>
-                                    <span className="nav-dropdown-text">{entry.text}</span>
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </>
-                      )}
-                    </li>
-                  ) : (
-                    <li
-                      className={openMenu === item.id ? 'open' : undefined}
-                      role="none"
-                      key={item.label}
-                      onMouseEnter={() => openOnHover(item.id)}
-                      onMouseLeave={closeOnHoverLeave}
-                    >
-                      <NavToggle
-                        role="menuitem"
-                        id={item.id}
-                        hasPopup
-                        expanded={openMenu === item.id}
-                        aria-label={item.label}
-                        data-analytics={`obelusNav:${item.label}`}
-                        onActivate={() => toggleMenu(item.id)}
-                      >
-                        {item.label}
-                      </NavToggle>
-                      <div
-                        className="nav-dropdown"
-                        aria-labelledby={item.id}
-                        data-type={item.type}
-                        hidden={openMenu !== item.id}
-                      />
-                    </li>
-                  )
-                )}
-              </ul>
-
-              <ul
-                className="nav-actions align-items-center d-flex list-unstyled mb-0"
-                role="list"
-                aria-label="toolbar dynamic interactions"
-              >
-                <li className="search" role="listitem">
-                  <NavToggle
-                    className="d-block"
-                    data-analytics="obelusNav:search"
-                    aria-label="search"
-                    expanded={searchOpen}
-                    onActivate={openSearch}
-                  />
-                </li>
-                <li className="cta" role="listitem">
-                  {navCta.internal ? (
-                    <Link
-                      to={navCta.href}
-                      className="btn btn-primary py-2 px-4"
-                      data-analytics={navCta.track}
-                    >
-                      {navCta.label}
-                    </Link>
-                  ) : (
-                    <a
-                      href={navCta.href}
-                      target="_self"
-                      className="btn btn-primary py-2 px-4"
-                      data-analytics={navCta.track}
-                      rel="noopener"
-                    >
-                      {navCta.label}
-                    </a>
-                  )}
-                </li>
-              </ul>
-
-              <div className={`panel-links ${mobileOpen ? '' : 'd-none'}`.trim()}>
-                <ul className="panel-link-list nav-primary" role="list" aria-label="mobile left">
-                  {mobileToolbarPrimary.map((item) => (
-                    <li role="listitem" className={item.className} key={item.label}>
-                      <a href={item.href} data-analytics={item.track}>
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <ul className="panel-link-list nav-primary" role="list">
-                  {mobileToolbarSecondary.map((item) => (
-                    <li role="listitem" className="link" key={item.label}>
-                      <a
-                        href={item.href}
-                        target={item.target}
-                        data-analytics={item.track}
-                        rel="noopener"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </nav>
-
-          <div
-            className={`dropdown-overlay ${openMenu || mobileOpen ? 'active' : ''}`.trim()}
-            onClick={() => {
-              setOpenMenu(null);
-              setMobileOpen(false);
-            }}
-          />
-
-          <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
-      </div>
-    </div>
+      </header>
+
+      <nav className={`mnav${mobile ? ' is-open' : ''}`} id="mobile-nav" aria-label="Main" aria-hidden={!mobile}>
+        {productGroups.map((g) => (
+          <div key={g.title}>
+            <h3 {...rise()}>{g.title}</h3>
+            <ul>
+              {g.slugs.map((slug) => (
+                <li key={slug} {...rise()}>
+                  <NavLink to={`/products/${slug}`} tabIndex={mobile ? 0 : -1}>
+                    {productPages[slug].name}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <h3 {...rise()}>Company</h3>
+        <ul>
+          {[
+            ['/products', 'All products'],
+            ['/about', 'About'],
+            ['/contact', 'Contact'],
+          ].map(([to, label]) => (
+            <li key={to} {...rise()}>
+              <NavLink to={to} end tabIndex={mobile ? 0 : -1}>
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+        <Link to="/request-demo" className="btn btn-primary btn-lg rise" style={rise().style} tabIndex={mobile ? 0 : -1}>
+          Book a demo
+        </Link>
+      </nav>
+    </>
   );
 }

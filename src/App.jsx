@@ -1,18 +1,19 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/layout/Layout';
-import ScrollToHash from './components/common/ScrollToHash';
 import Home from './pages/Home';
 import Products from './pages/Products';
+import ProductDetail from './pages/ProductDetail';
 import RequestDemo from './pages/RequestDemo';
-import Team from './pages/Team';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
+import Legal from './pages/Legal';
+import IconSheet from './pages/IconSheet'; // dev-only logo check page
+import SocialCard from './pages/SocialCard'; // dev-only social image page
 
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToHash />
       <Routes>
         {/*
           Layout is the parent route, so Header and Footer are mounted once and
@@ -22,10 +23,15 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/products/:slug" element={<ProductDetail />} />
           <Route path="/request-demo" element={<RequestDemo />} />
-          <Route path="/team" element={<Team />} />
+          <Route path="/team" element={<Navigate to="/about" replace />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Legal kind="privacy" />} />
+          <Route path="/terms" element={<Legal kind="terms" />} />
+          {import.meta.env.DEV && <Route path="/icon-sheet" element={<IconSheet />} />}
+          {import.meta.env.DEV && <Route path="/social-card" element={<SocialCard />} />}
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

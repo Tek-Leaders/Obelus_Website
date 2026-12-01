@@ -132,7 +132,7 @@ export default function RDForm() {
 
       {submitted ? (
         <p className="rd-form-success" role="status">
-          Thanks — an OBELUS specialist will reach out shortly.
+          Request received. Someone from the OBELUS team will email you to arrange a time.
         </p>
       ) : (
         <form onSubmit={handleSubmit} noValidate>

@@ -1,168 +1,152 @@
 import { Link } from 'react-router-dom';
-import NetworkBackground from '../components/common/NetworkBackground';
+import { ArrowRight, MapPin, EnvelopeSimple } from '@phosphor-icons/react';
 import Reveal from '../components/common/Reveal';
-import PlatformDiagram from '../components/about/PlatformDiagram';
-import {
-  aboutHero,
-  aboutApproach,
-  aboutVision,
-  aboutPillars,
-  aboutWhy,
-  aboutClosing,
-} from '../data/about';
-import '../styles/about.css';
+import FinalCta from '../components/common/FinalCta';
+import ProductIcon from '../components/layout/ProductIcon';
+import { productPages, productOrder } from '../data/productPages';
+import { offices } from '../data/contact';
 
-/**
- * Each section has its own shape - a wide hero, a two-column approach, an
- * editorial vision spread, a numbered list of pillars and a plain two-column
- * list of reasons - so the page reads as a document rather than a stack of
- * identical card grids.
- */
+const BELIEFS = [
+  {
+    title: 'One clear picture beats more tools',
+    text: 'Most teams already own plenty of security products. What they lack is one place where it all adds up. That is what we build.',
+  },
+  {
+    title: 'Every decision should explain itself',
+    text: 'A risk score lists its reasons, a behaviour alert shows what is normal and an AI decision records why. If people cannot follow it, they cannot trust it.',
+  },
+  {
+    title: 'Your data stays yours',
+    text: 'Each organization’s data is kept apart, long term logs live in storage you own and partners work only with access you approve.',
+  },
+  {
+    title: 'Say plainly what it does and what it does not',
+    text: 'Our product pages say what is built and what is not. Our documentation is public. You should never have to guess.',
+  },
+];
+
 export default function About() {
   return (
-    <div className="about-page">
-      <section className="about-hero">
-        <NetworkBackground
-          className="about-hero-bg"
-          density={0.00006}
-          maxLinkDistance={140}
-          dotColor="rgba(110, 165, 255, 1)"
-          glowColor="rgba(110, 165, 255, 0.95)"
-          lineColor="rgba(110, 165, 255, 0.45)"
-          orbColor="rgba(110, 165, 255, 0)"
-        />
-        <div className="about-container">
-          {/* Staggered so the eyebrow, headline and lede arrive in reading order. */}
-          <div className="about-hero-inner">
-            <Reveal>
-              <p className="about-eyebrow">{aboutHero.eyebrow}</p>
-            </Reveal>
-            <Reveal delay={90}>
-              <h1 className="about-hero-title">{aboutHero.title}</h1>
-            </Reveal>
-            <Reveal delay={180}>
-              <p className="about-lede">{aboutHero.body}</p>
-            </Reveal>
-          </div>
+    <>
+      <section className="pg-hero">
+        <div className="wrap">
+          <h1 className="hero-title">
+            <span style={{ display: 'block' }}>Security for teams</span>
+            <span style={{ display: 'block' }}>that must prove it</span>
+          </h1>
+          <p className="hero-sub">
+            OBELUS is a security platform. It brings security monitoring, behaviour analytics, threat
+            intelligence, automated response, investigation and AI security together on one sign in, for organizations
+            that answer to regulators and boards as well as attackers.
+          </p>
         </div>
       </section>
 
-      <section className="about-section about-approach" aria-labelledby="about_approach">
-        <div className="about-container about-split">
-          <Reveal className="about-split-copy">
-            <p className="about-eyebrow">{aboutApproach.eyebrow}</p>
-            <h2 className="about-title" id="about_approach">
-              {aboutApproach.title}
-            </h2>
-            <p className="about-body">{aboutApproach.body}</p>
+      <section className="sec">
+        <div className="wrap split">
+          <Reveal>
+            <img src="/assets/img/photos/siem-analyst.webp" alt="A security analyst reviewing events on two monitors" loading="lazy" />
           </Reveal>
-          <Reveal className="about-split-media" delay={120}>
-            <PlatformDiagram {...aboutApproach.diagram} />
+          <Reveal delay={80}>
+            <h2 className="sec-title">Security teams were drowning in consoles</h2>
+            <p>
+              The teams we worked with had one tool for logs, another for response, another for threat intelligence and
+              spreadsheets for the auditors. Each described the same event differently. Attacks moved across all of
+              them, and the team had to stitch them together by hand.
+            </p>
+            <p>
+              We built OBELUS so that every event lands in one common format, related alerts become one case, response
+              steps run with the right approvals and the evidence is kept as you go. When organizations started adopting
+              AI, we brought the same idea to it with AI Guard.
+            </p>
           </Reveal>
         </div>
       </section>
 
-      {/* Vision: heading on the left, copy on the right, promises beneath. */}
-      <section className="about-section about-vision" aria-labelledby="about_vision">
-        <div className="about-container">
-          <div className="about-spread">
-            <Reveal className="about-spread-head">
-              <p className="about-eyebrow">{aboutVision.eyebrow}</p>
-              <h2 className="about-title" id="about_vision">
-                {aboutVision.title}
-              </h2>
-            </Reveal>
-            <Reveal className="about-spread-body" delay={100}>
-              {aboutVision.body.map((paragraph) => (
-                <p className="about-body" key={paragraph}>
-                  {paragraph}
-                </p>
-              ))}
-            </Reveal>
-          </div>
-          <Reveal as="ul" className="about-promises" delay={160}>
-            {aboutVision.highlights.map((label, i) => (
-              <li key={label} style={{ "--i": i }}>
-                {label}
-              </li>
-            ))}
+      <section className="sec sec-alt">
+        <div className="wrap">
+          <Reveal className="sec-head">
+            <h2 className="sec-title">Four principles behind every product</h2>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Pillars: a numbered list, not cards. */}
-      <section className="about-section about-pillars" aria-labelledby="about_pillars">
-        <div className="about-container">
-          <Reveal className="about-section-head">
-            <p className="about-eyebrow">{aboutPillars.eyebrow}</p>
-            <h2 className="about-title" id="about_pillars">
-              {aboutPillars.title}
-            </h2>
-          </Reveal>
-          <ol className="about-list">
-            {aboutPillars.items.map((item, i) => (
-              <Reveal as="li" className="about-list-row" delay={i * 70} key={item.title}>
-                <span className="about-list-index" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div className="about-list-head">
-                  <h3 className="about-list-title">{item.title}</h3>
-                  <p className="about-list-subtitle">{item.subtitle}</p>
-                </div>
-                <p className="about-list-body">{item.body}</p>
+          <div className="beliefs">
+            {BELIEFS.map((b, i) => (
+              <Reveal as="article" className="belief" key={b.title} delay={(i % 2) * 80}>
+                <span className="badge-num">{i + 1}</span>
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
               </Reveal>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
-      <section className="about-section about-why" aria-labelledby="about_why">
-        <div className="about-container about-spread">
-          <Reveal className="about-spread-head">
-            <p className="about-eyebrow">{aboutWhy.eyebrow}</p>
-            <h2 className="about-title" id="about_why">
-              {aboutWhy.title}
-            </h2>
+      <section className="sec">
+        <div className="wrap">
+          <Reveal className="sec-head">
+            <h2 className="sec-title">What we build</h2>
           </Reveal>
-          <Reveal as="ul" className="about-reasons" delay={100}>
-            {aboutWhy.items.map((item, i) => (
-              <li key={item.title} style={{ "--i": i }}>
-                <h3 className="about-reason-title">{item.title}</h3>
-                <p className="about-body">{item.body}</p>
-              </li>
+          <ul className="pd-related">
+            {productOrder.map((slug) => {
+              const p = productPages[slug];
+              return (
+                <li key={slug}>
+                  <Link to={`/products/${slug}`}>
+                    <span className="pd-related-icon">
+                      <ProductIcon id={p.icon} size={18} />
+                    </span>
+                    <span>
+                      <strong>{p.name}</strong>
+                      <small>{p.card}</small>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <p style={{ marginTop: 'var(--s-300)' }}>
+            <Link to="/products" className="text-link">
+              See all products <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="sec sec-alt">
+        <div className="wrap">
+          <Reveal className="sec-head">
+            <h2 className="sec-title">Offices in India, the USA and Canada</h2>
+          </Reveal>
+          <div className="offices">
+            {offices.map((o) => (
+              <div className="office" key={o.country}>
+                <h3>{o.country}</h3>
+                <p>
+                  {o.address.map((line) => (
+                    <span key={line} style={{ display: 'block' }}>
+                      {line}
+                    </span>
+                  ))}
+                </p>
+                <a href={`mailto:${o.email}`}>
+                  <EnvelopeSimple size={16} aria-hidden="true" />
+                  {o.email}
+                </a>
+                {o.mapQuery && (
+                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.mapQuery)}`} target="_blank" rel="noopener noreferrer">
+                    <MapPin size={16} aria-hidden="true" />
+                    View on map
+                  </a>
+                )}
+              </div>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="about-section about-closing" aria-labelledby="about_closing">
-        <div className="about-container">
-          <Reveal className="about-closing-inner">
-            <h2 className="about-title about-closing-title" id="about_closing">
-              {aboutClosing.title}
-            </h2>
-            <p className="about-body">{aboutClosing.body}</p>
-            <p className="about-tagline">{aboutClosing.tagline}</p>
-            <div className="about-actions">
-              <Link
-                to={aboutClosing.primaryCta.href}
-                className="about-btn about-btn-primary"
-                data-analytics="obelus:about:request a demo"
-              >
-                {aboutClosing.primaryCta.label}
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
-              <Link
-                to={aboutClosing.secondaryCta.href}
-                className="about-btn about-btn-ghost"
-                data-analytics="obelus:about:meet our team"
-              >
-                {aboutClosing.secondaryCta.label}
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </div>
+      <FinalCta
+        title="Let us talk about what you need to protect"
+        text="Book a walkthrough and we will show you the products that fit, on realistic sample data."
+      />
+    </>
   );
 }

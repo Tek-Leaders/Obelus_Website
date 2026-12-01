@@ -4,7 +4,7 @@ export const requestDemoHero = {
   eyebrow: 'Obelus',
   title: 'See how OBELUS runs your SOC from detection to response',
   body:
-    'Spend less time juggling tools and more time stopping threats. In a live walkthrough, we will show you how OBELUS brings SIEM, UEBA, threat intelligence and SOAR together in one AI-driven platform.',
+    'Spend less time juggling tools and more time stopping threats. In a live walkthrough, we will show you how OBELUS brings SIEM, UEBA, threat intelligence and SOAR together in one AI driven platform.',
 };
 
 // Customer logo wall. Empty until you have written permission from each
@@ -15,7 +15,7 @@ export const requestDemoHero = {
 export const customerLogos = [];
 
 export const requestDemoForm = {
-  eyebrow: 'Request a Demo',
-  body: 'Enter your information below. All form fields required.',
-  submitLabel: 'Submit',
+  eyebrow: 'Book a demo',
+  body: 'Every field is required.',
+  submitLabel: 'Book my demo',
 };

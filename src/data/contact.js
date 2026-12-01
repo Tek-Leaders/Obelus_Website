@@ -38,5 +38,5 @@ export const contactForm = {
   eyebrow: 'Send us a message',
   body: 'Fields marked with * are required.',
   submitLabel: 'Send message',
-  success: 'Thanks — your message is on its way. An OBELUS specialist will reply shortly.',
+  success: 'Message sent. Someone from the OBELUS team will reply to the email address you gave.',
 };

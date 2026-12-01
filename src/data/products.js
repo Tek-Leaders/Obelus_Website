@@ -1,69 +1,63 @@
-// Content for the Products page (/products). Image paths point into
-// /public/assets/img/products/, which holds no real files yet -
-// PlaceholderImage falls back to a labelled box until you drop files in at
-// those exact names.
+// Content for the products overview (/products). Each product's own page
+// lives in data/productPages; the cards below link to those pages.
 
 export const productsIntro = {
   eyebrow: 'Products',
-  title: 'One platform, built to cover every stage of the SOC',
+  title: ['Six security products', 'on one platform'],
   body:
-    'From detection to response, OBELUS brings SIEM, UEBA, threat intelligence, SOAR, graph-based investigation, and brand monitoring together into a single, AI-driven security platform.',
+    'OBELUS brings security monitoring, behaviour analytics, threat intelligence, automated response, investigation and AI security together on one sign in. Each product works on its own, so you can start with what you need today and add the rest later.',
 };
 
-export const products = [
+export const productGroups = [
   {
-    id: 'siem',
-    label: 'SIEM',
-    icon: 'siem',
-    image: '/assets/img/products/siem-diagram.png',
-    video: '/assets/video/Obelus-Product-Tour.mp4',
-    description:
-      'OBELUS SIEM provides a comprehensive security management solution by integrating Security Event Management (SEM), Security Information Management (SIM), and Security Event Correlation (SEC) functionalities. It acts as a central hub, unifying and enhancing existing security controls for effective threat detection and response.',
-    cta: 'Explore SIEM',
+    title: 'Detect and investigate',
+    text: 'See what is happening across your company and understand it quickly.',
+    slugs: ['siem', 'ueba', 'threat-intelligence', 'graph-investigations'],
   },
   {
-    id: 'ueba',
-    label: 'UEBA',
-    icon: 'ueba',
-    image: '/assets/img/products/ueba-dashboard.webp',
-    description:
-      "OBELUS\u2019s User and Entity Behavior Analytics (UEBA) provides enhanced visibility into user activity within your network. By profiling user risk and detecting anomalous behavior, UEBA empowers your team to proactively identify and mitigate insider threats.",
-    cta: 'Explore UEBA',
+    title: 'Respond',
+    text: 'Act on what you find, with the right checks in place.',
+    slugs: ['soar'],
   },
   {
-    id: 'tip',
-    label: 'Threat Intelligence Platform',
-    icon: 'tip',
-    image: '/assets/img/products/tip-dashboard.webp',
-    description:
-      'OBELUS TIP (Threat Intelligence Platform) aggregates, structures, and allows companies to better utilize threat intelligence, with the ability to handle millions of IOCs, conduct cyber event analysis, and adversary profiling.',
-    cta: 'Explore the Threat Intelligence Platform',
+    title: 'Secure AI',
+    text: 'Use AI at work without losing control of your data.',
+    slugs: ['ai-guard'],
+  },
+];
+
+// How the products feed each other, left to right.
+export const platformFlow = [
+  { title: 'Your data', text: 'Laptops, servers, cloud, firewalls, AI apps and agents' },
+  { title: 'Detect', text: 'SIEM rules, UEBA behaviour, threat intelligence, AI Guard detectors' },
+  { title: 'Investigate', text: 'One case per incident, with the investigation graph' },
+  { title: 'Respond', text: 'SOAR playbooks and AI Guard actions, with approvals' },
+  { title: 'Prove', text: 'Reports, retention and audit evidence for regulators' },
+];
+
+export const industries = [
+  {
+    title: 'Banking and financial services',
+    photo: '/assets/img/photos/industry-banking.webp',
+    alt: 'A finance team reviewing reports at a table',
+    text: 'Log retention, case reporting and evidence shaped around RBI, SEBI and CERT‑In expectations, and AI Guard for teams adopting AI with customer data.',
   },
   {
-    id: 'soar',
-    label: 'SOAR',
-    icon: 'soar',
-    image: '/assets/img/products/soar-automation.webp',
-    description:
-      'OBELUS SOAR platforms streamline security operations by automating routine tasks through customizable playbooks. These playbooks, driven by if-then logic and API integration, enable efficient response to security incidents. Additionally, OBELUS SOAR platforms foster collaboration among analysts, enhancing overall security posture.',
-    cta: 'Unlock SOC automation',
+    title: 'Healthcare',
+    photo: '/assets/img/photos/industry-healthcare.webp',
+    alt: 'A doctor working on a laptop',
+    text: 'Watch who opens patient systems and when, catch accounts behaving out of character, and keep patient data out of public AI tools.',
   },
   {
-    id: 'graph',
-    label: 'Investigations By Graph',
-    icon: 'graph',
-    image: '/assets/img/products/graph-investigation.webp',
-    description:
-      'Cyber Threat Intelligence (CTI) within OBELUS provides actionable insights by analyzing and correlating various data points, including IPs, URLs, domains, and other contextual metadata. Integrated with our SIEM, UEBA, and SOAR components, CTI empowers organizations to proactively identify and mitigate emerging threats.',
-    cta: 'Explore graph investigations',
+    title: 'Manufacturing',
+    photo: '/assets/img/photos/industry-manufacturing.webp',
+    alt: 'Engineers in a factory looking at a tablet',
+    text: 'One view across office IT and plant networks, and a clear picture of who can reach your most important systems.',
   },
   {
-    id: 'brand',
-    label: 'Brand Monitoring',
-    icon: 'brand',
-    image: '/assets/img/products/brand-monitoring-dashboard.webp',
-    description:
-      "OBELUS Brand Monitoring provides comprehensive insights into your brand\u2019s online reputation by conducting sentiment analysis across various social media platforms and other digital channels. Our user-friendly dashboard offers detailed information on public perception, mentions, and trending topics, helping your team respond quickly and protect your brand\u2019s reputation.",
-    cta: 'Explore Brand Monitoring',
+    title: 'Managed security providers',
+    photo: '/assets/img/photos/industry-it-services.webp',
+    alt: 'An IT technician working at a terminal in a server room',
+    text: 'Run many clients from one platform. Each client’s data stays separate, and you work in their environment only with access they approve.',
   },
 ];
