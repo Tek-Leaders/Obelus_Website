@@ -1,3 +1,4 @@
+import WebinarPromoSection from '../components/sections/WebinarPromoSection';
 import AiGuardIntroHero from '../components/sections/AiGuardIntroHero';
 import CsmIntro from '../components/sections/CsmIntro';
 import Hero from '../components/sections/Hero';
@@ -11,9 +12,10 @@ import Seo from '../components/seo/Seo';
 
 /*
  * Landing page order:
- *   AiGuardIntroHero-> big "Introducing OBELUS AI Guard" statement, first
- *                      thing on the page - floats over FixedBackground, no
- *                      background/border of its own
+ *   WebinarPromo    -> AI Guard live demonstration flyer + register CTA,
+ *                      first thing on the page
+ *   AiGuardIntroHero-> big "Introducing OBELUS AI Guard" statement - floats
+ *                      over FixedBackground, no background/border of its own
  *   CsmIntro        -> what OBELUS is, in one line
  *   Hero            -> the promise
  *   Challenges      -> the problem it answers
@@ -34,6 +36,7 @@ export default function Home() {
         path="/"
       />
       <FixedBackground />
+      <WebinarPromoSection />
       <AiGuardIntroHero />
       <CsmIntro />
       <Hero />

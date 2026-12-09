@@ -20,6 +20,7 @@ class Submission(models.Model):
         DEMO = 'demo', 'Request a demo'
         LEAD = 'lead', 'Speak to an expert'
         SUBSCRIBE = 'subscribe', 'Newsletter'
+        WEBINAR = 'webinar', 'Webinar registration'
 
     kind = models.CharField(max_length=20, choices=Kind.choices, db_index=True)
 

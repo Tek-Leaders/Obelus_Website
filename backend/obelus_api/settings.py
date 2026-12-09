@@ -150,6 +150,24 @@ DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='OBELUS Website <noreply@
 LEADS_NOTIFY_TO = env('LEADS_NOTIFY_TO')
 LEADS_SEND_ACKNOWLEDGEMENT = env('LEADS_SEND_ACKNOWLEDGEMENT')
 
+# ------------------------------------------------------------------- webinar
+# The AI Guard live demonstration. A registration (kind='webinar') is answered
+# with a calendar invite (.ics) built from these values. Start/end are ISO 8601
+# strings *with* an offset so the invite is unambiguous regardless of the
+# server timezone. WEBINAR_JOIN_URL is the meeting link that goes in the invite
+# and the confirmation email - set it to the real Meet/Teams/Zoom link before
+# the event (empty is tolerated: the invite just omits the link).
+WEBINAR_SUMMARY = env('WEBINAR_SUMMARY', default='OBELUS AI Guard - Live Demonstration')
+WEBINAR_START = env('WEBINAR_START', default='2026-12-16T14:30:00+05:30')
+WEBINAR_END = env('WEBINAR_END', default='2026-12-16T15:30:00+05:30')
+WEBINAR_JOIN_URL = env('WEBINAR_JOIN_URL', default='')
+WEBINAR_LOCATION = env('WEBINAR_LOCATION', default='Live online')
+WEBINAR_ORGANIZER_EMAIL = env('WEBINAR_ORGANIZER_EMAIL', default='info@obelus.in')
+# Copied on every registrant's calendar invite.
+WEBINAR_CC = env('WEBINAR_CC', default=['srikanth@obelus.in', 'venkatesh@obelus.in'])
+# Stable UID so a re-registration updates the same calendar event.
+WEBINAR_EVENT_UID = env('WEBINAR_EVENT_UID', default='aiguard-live-demo-2026-12-16@obelus.in')
+
 # ----------------------------------------------------------------- security
 # Applied only outside DEBUG so local http development still works.
 if not DEBUG:

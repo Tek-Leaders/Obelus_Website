@@ -13,6 +13,7 @@ from .serializers import (
     DemoSerializer,
     LeadSerializer,
     SubscribeSerializer,
+    WebinarSerializer,
 )
 
 logger = logging.getLogger(__name__)
@@ -74,6 +75,11 @@ class DemoView(BaseSubmissionView):
 class LeadView(BaseSubmissionView):
     serializer_class = LeadSerializer
     kind = Submission.Kind.LEAD
+
+
+class WebinarView(BaseSubmissionView):
+    serializer_class = WebinarSerializer
+    kind = Submission.Kind.WEBINAR
 
 
 class SubscribeView(BaseSubmissionView):

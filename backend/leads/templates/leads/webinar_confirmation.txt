@@ -1,0 +1,20 @@
+Hi {{ sub.first_name|default:"there" }},
+
+Your seat for the OBELUS AI Guard live demonstration is confirmed. A calendar
+invite is attached to this email - open it to add the session to your calendar.
+
+{{ summary }}
+When:  {{ start|date:"l, j F Y" }}, {{ start|time:"g:i A" }} - {{ end|time:"g:i A" }} IST
+Where: {{ location }}{% if join_url %}
+Join:  {{ join_url }}{% endif %}
+
+What you will see:
+- Discover Shadow AI and classify data usage
+- Prevent data leakage across AI tools
+- Detect and mitigate insider AI risk
+- Monitor enterprise AI usage and enforce guardrails
+
+If you have any questions before the session, just reply to this email.
+
+The OBELUS team
+https://obelus.in

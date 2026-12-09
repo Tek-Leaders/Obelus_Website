@@ -1,0 +1,40 @@
+/*
+ * Register page (/register-ai-guard-demo). Extends request-demo.css (same
+ * .rd-page shell and form) with just the event-details list under the hero
+ * copy.
+ */
+
+.wr-details {
+  list-style: none;
+  margin: 0 0 48px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 560px;
+}
+
+.wr-details li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.wr-details-label {
+  color: #00c65e;
+  font-weight: 700;
+  min-width: 140px;
+}
+
+.wr-details-value {
+  color: #b8c4bd;
+}
+
+@media (max-width: 560px) {
+  .wr-details-label {
+    min-width: 0;
+    width: 100%;
+  }
+}

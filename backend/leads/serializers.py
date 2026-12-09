@@ -84,6 +84,10 @@ class LeadSerializer(DemoSerializer):
         return attrs
 
 
+class WebinarSerializer(DemoSerializer):
+    """AI Guard webinar registration - same fields as a demo request."""
+
+
 class SubscribeSerializer(BaseSubmissionSerializer):
     """Footer newsletter - an email address and nothing else."""
 
